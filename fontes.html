@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fontes e livros · Aster</title>
+<meta name="description" content="As fontes de cada vídeo do Aster e os livros para ir mais fundo.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4E2CB,#2A2726);--ink:light-dark(#2A2726,#F4E2CB);--acc:light-dark(#555F76,#B9B6B9);--rule:light-dark(#b9b6b9,#555F76);--card:light-dark(#efd9bd,#332f2d);--blood:#A4553F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lora,Georgia,serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 64px}
+.top{font:600 15px/1 "Space Grotesk",system-ui,sans-serif;color:var(--acc);padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:36px}
+.top a{text-decoration:none}
+h1{font:600 clamp(32px,6vw,46px)/1.05 "Space Grotesk",system-ui,sans-serif;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--acc);margin:0 0 20px;max-width:60ch}
+.aviso{font-size:14px;color:var(--acc);border-left:3px solid var(--blood);padding:4px 0 4px 12px;margin:0 0 28px}
+.busca{width:100%;font:16px "Space Grotesk",system-ui,sans-serif;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:transparent;color:inherit;margin-bottom:28px}
+h2.sec{font:600 14px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:40px 0 14px}
+article{background:var(--card);border-radius:14px;padding:20px 22px;margin:0 0 14px}
+article h3{font:600 20px/1.25 "Space Grotesk",system-ui,sans-serif;margin:0 0 4px;text-wrap:balance}
+.num{font:600 13px "Space Grotesk",system-ui,sans-serif;color:var(--blood)}
+ul{margin:10px 0 0;padding-left:18px}li{margin:4px 0}
+.livros{margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.livros b{font:600 13px "Space Grotesk",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.livro{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:8px;flex-wrap:wrap}
+.livro a.comprar{font:600 14px "Space Grotesk",system-ui,sans-serif;white-space:nowrap;color:var(--blood)}
+a{color:inherit}
+.vazio{color:var(--acc);display:none}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--acc)}
+</style></head><body><main>
+<div class="top"><a href="./">Aster · Seu guia pro desconhecido</a></div>
+<h1>Fontes e livros</h1>
+<p class="lead">Cada vídeo do Aster parte de pesquisa. Aqui estão as fontes de cada história e os livros para ir mais fundo.</p>
+<p class="aviso" id="aviso-afiliado" hidden>Alguns links de livros são de afiliado: se você comprar por eles, o Aster pode receber uma pequena comissão, sem custo extra para você. Isso não muda o que indicamos.</p>
+<input class="busca" id="busca" type="search" placeholder="Buscar um tema: tarô, lua, signo, sonho…" aria-label="Buscar tema">
+<div id="lista"></div>
+<p class="vazio" id="vazio">Nenhum vídeo com esse tema ainda.</p>
+<footer>Aster · <a href="./">início</a></footer>
+</main>
+<script>
+// Para ativar os links de afiliado, coloque aqui a sua tag da Amazon Associados (ex.: "aster-20").
+const AMAZON_TAG = "";
+
+const amazon = q => "https://www.amazon.com.br/s?k=" + encodeURIComponent(q) + (AMAZON_TAG ? "&tag=" + encodeURIComponent(AMAZON_TAG) : "");
+
+// "desde": o vídeo só aparece a partir dessa data/hora (para os que ainda estão agendados).
+const VIDEOS = [
+ {n:"002", t:"O tarô não veio do Egito", desde:"2026-12-07T13:00:00-03:00", tema:"tarô cartas história",
+  f:[["The Met, ensaio sobre as cartas de tarô (Heilbrunn Timeline of Art History)"],["Court de Gébelin, Le Monde primitif, vol. VIII (1781)"],["Verbete Tarot, Wikipédia","https://en.wikipedia.org/wiki/Tarot"]],
+  l:[["A Wicked Pack of Cards","Ronald Decker, Thierry Depaulis e Michael Dummett"],["The Pictorial Key to the Tarot (grátis, domínio público)","A. E. Waite","https://www.gutenberg.org/ebooks/43548"]]},
+ {n:"204", t:"Lua cheia deixa as pessoas mais loucas?", desde:"2026-12-07T19:00:00-03:00", tema:"lua cheia comportamento sono",
+  f:[["Rotton & Kelly (1985), meta-análise de 37 estudos, Psychological Bulletin","https://doi.org/10.1037/0033-2909.97.2.286"],["Cajochen et al. (2013), sono e lua cheia, Current Biology","https://doi.org/10.1016/j.cub.2013.06.029"],["Efeito lunar, Wikipédia","https://en.wikipedia.org/wiki/Lunar_effect"]]},
+ {n:"202", t:"Mercúrio retrógrado não é culpado pela sua vida", desde:"2026-12-08T14:00:00-03:00", tema:"mercúrio retrógrado planetas astronomia",
+  f:[["The Planetary Society, \"What does Mercury in retrograde actually mean?\""],["Movimento retrógrado aparente, Wikipédia","https://en.wikipedia.org/wiki/Apparent_retrograde_motion"]]},
+ {n:"201", t:"O signo mais odiado do zodíaco", desde:"2026-12-09T12:00:00-03:00", tema:"gêmeos signo mito castor pólux",
+  f:[["Píndaro, Odes Nemeias 10 (mito de Castor e Pólux)"],["Castor e Pólux, Wikipédia","https://en.wikipedia.org/wiki/Castor_and_Pollux"],["Carlson (1985), teste duplo-cego da astrologia, Nature","https://doi.org/10.1038/318419a0"]]},
+ {n:"205", t:"Arrepio do nada: é espírito?", desde:"2026-12-09T19:00:00-03:00", tema:"arrepio fantasma espírito infrassom",
+  f:[["Tandy & Lawrence (1998), \"The Ghost in the Machine\", Journal of the Society for Psychical Research 62"],["Infrassom, Wikipédia","https://en.wikipedia.org/wiki/Infrasound"]]},
+ {n:"206", t:"Déjà vu: vida passada ou falha no cérebro?", desde:"2026-12-10T12:00:00-03:00", tema:"déjà vu cérebro memória vida passada",
+  f:[["Adachi et al. (2003), déjà vu na população japonesa"],["Cleary et al., hipótese da familiaridade de cenas"],["Déjà vu, Wikipédia","https://en.wikipedia.org/wiki/D%C3%A9j%C3%A0_vu"]],
+  l:[["The Déjà Vu Experience","Alan S. Brown"]]},
+ {n:"207", t:"Inferno astral existe?", desde:"2026-12-10T19:00:00-03:00", tema:"inferno astral aniversário signo",
+  f:[["Dai, Milkman & Riis (2014), \"The Fresh Start Effect\", Management Science","https://doi.org/10.1287/mnsc.2014.1901"]],
+  l:[["How to Change (Como mudar)","Katy Milkman"]]},
+ {n:"209", t:"Sonhar com alguém significa que a pessoa pensou em você?", desde:"2026-12-11T12:00:00-03:00", tema:"sonho sonhar alguém",
+  f:[["Ono no Komachi, Kokinshū 656 (século IX)"],["Freud, A Interpretação dos Sonhos (1900), os \"restos diurnos\""],["Hipótese da continuidade dos sonhos (Domhoff, Schredl)"]],
+  l:[["A Interpretação dos Sonhos","Sigmund Freud"]]},
+ {n:"210", t:"Por que todo mundo acha que escorpiano é vingativo", desde:"2026-12-11T19:00:00-03:00", tema:"escorpião signo plutão órion",
+  f:[["Arato, Fenômenos; Ovídio, Fastos (mito de Órion e o escorpião)"],["Ptolomeu, Tetrabiblos (regência de Marte)"],["Escorpião (constelação), Wikipédia","https://en.wikipedia.org/wiki/Scorpius"],["Carlson (1985), Nature","https://doi.org/10.1038/318419a0"]],
+  l:[["Fastos","Ovídio"]]},
+ {n:"317", t:"Baba Vanga previu 2027?", desde:"2026-12-12T20:50:00-03:00", tema:"baba vanga profecia vidente previsão 2027",
+  f:[["Baba Vanga, Wikipédia","https://en.wikipedia.org/wiki/Baba_Vanga"],["Diario de Pernambuco, 01/12/2026 (lista de 2027 e \"folclore digital\")"]]},
+ {n:"319", t:"Por que videntes sempre \"acertam\" sobre famosos", desde:"2026-12-13T19:00:00-03:00", tema:"vidente previsão famosos profecia",
+  f:[["Jeane Dixon e o \"efeito Jeane Dixon\", Wikipédia","https://en.wikipedia.org/wiki/Jeane_Dixon"],["A \"maldição de Tecumseh\" (presidentes eleitos em anos terminados em 0)"]],
+  l:[["Analfabetismo em matemática (Innumeracy)","John Allen Paulos"]]},
+ {n:"311", t:"A Pisadeira e a paralisia do sono", desde:"2026-12-14T12:00:00-03:00", tema:"pisadeira paralisia do sono folclore pesadelo",
+  f:[["Sharpless & Barber (2011), prevalência da paralisia do sono, Sleep Medicine Reviews","https://doi.org/10.1016/j.smrv.2011.01.007"],["Pisadeira, Wikipédia","https://pt.wikipedia.org/wiki/Pisadeira"],["Paralisia do sono, Wikipédia","https://en.wikipedia.org/wiki/Sleep_paralysis"],["Henry Fuseli, O Pesadelo (1781)"]],
+  l:[["Dicionário do Folclore Brasileiro","Luís da Câmara Cascudo"]]},
+ {n:"305", t:"O ano em que o Japão parou de ter filhos", desde:"2026-12-14T19:00:00-03:00", tema:"cavalo de fogo horóscopo chinês japão signo chinês",
+  f:[["Cavalo de Fogo (hinoeuma), Wikipédia","https://en.wikipedia.org/wiki/Hinoeuma"],["nippon.com, queda de 25,4% nos nascimentos em 1966"],["Banco Mundial, \"The curse of the Fire Horse\""]]},
+ {n:"315", t:"Você pensa na pessoa e ela aparece", desde:"2026-12-15T12:00:00-03:00", tema:"sincronicidade jung coincidência sinal",
+  f:[["C. G. Jung, Sincronicidade (1952), o caso do escaravelho"],["Sincronicidade, Wikipédia","https://en.wikipedia.org/wiki/Synchronicity"],["Forrer (2015), International Journal of Dream Research"]],
+  l:[["Sincronicidade","C. G. Jung"]]},
+];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const link = (txt, url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(txt)}</a>` : esc(txt);
+const agora = Date.now();
+const vis = VIDEOS.filter(v => !v.desde || Date.parse(v.desde) <= agora).reverse();
+
+document.getElementById("lista").innerHTML = vis.map(v => `
+<article data-busca="${esc((v.t + " " + v.tema).toLowerCase())}">
+ <div class="num">Nº ${v.n}</div>
+ <h3>${esc(v.t)}</h3>
+ <ul>${v.f.map(([t,u]) => `<li>${link(t,u)}</li>`).join("")}</ul>
+ ${v.l && v.l.length ? `<div class="livros"><b>Para ir mais fundo</b>${v.l.map(([t,a,u]) => `
+  <div class="livro"><span><i>${esc(t)}</i>, ${esc(a)}</span>
+  <a class="comprar" href="${esc(u || amazon(t.replace(/\s*\(.*\)/,"") + " " + a))}" target="_blank" rel="${u ? "noopener" : "sponsored noopener"}">${u ? "ler grátis" : "ver livro"} →</a></div>`).join("")}</div>` : ""}
+</article>`).join("");
+
+if (AMAZON_TAG) document.getElementById("aviso-afiliado").hidden = false;
+
+const busca = document.getElementById("busca");
+busca.addEventListener("input", () => {
+  const q = busca.value.trim().toLowerCase();
+  let n = 0;
+  document.querySelectorAll("article").forEach(a => { const ok = !q || a.dataset.busca.includes(q); a.hidden = !ok; if (ok) n++; });
+  document.getElementById("vazio").style.display = n ? "none" : "block";
+});
+</script>
+</body></html>
